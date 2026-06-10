@@ -14,47 +14,85 @@ estado=estado_parado
 
 timer=0;
 
-estado_per=function (){
+estado_per = function (){
 	if !caminho_pronto{
 	if instance_exists(ob_car){
 	ob_per=ob_car
-   show_debug_message(["meu x:",x, "alvo:",ob_per.x,"...",ob_per.y])
-
-dis=[]
-
-best=0
-dir = [+64,-64]
-varx=x;
-vary=y;
-for (k=0; k<10; k++){
-for (i = 0; i<4; i++){ 
-	if i<2{
-		if place_empty(varx+dir[i],vary,ob_wall){
-			show_debug_message(["lugar limpo","x:",dir[i]])
-			array_push(dis, {
-			dist:  point_distance(varx+dir[i],vary,ob_per.x,ob_per.y),
-			dx:i,
-			}
-			)
-		}
-		else{
-			if block!=noone {
-				block={bx:varx+dir[i],by:vary}
+	show_debug_message(["meu x:",x, "alvo:",ob_per.x,"...",ob_per.y])
+	dis=[]
+	dir = [+64,-64]
+	varx=x;
+	vary=y;
+	distanciaIP=point_distance(x,y,ob_per.x,ob_per.y)
+	
+	block=[]
+	
+	function veriblock(){
+		
+	}
+	direita= place_empty(varx+32,vary,ob_wall) && array_contains(block,)
+	esquerda=place_empty(varx-32,vary,ob_wall)
+	cima=place_empty(varx,vary+32,ob_wall)
+	baixo=place_empty(varx,vary-32,ob_wall)
+	
+	for (n=0;k<distanciaIP div 32;k++){
+		
+		if (varx==ob_per.x){
+			if (vary>ob_per.y){
+				posy= varx * 10000 + vary;
+				if (cima){array_push(dis,)}
+				else if (direita){}
+				else if (esquerda) {}
+				else if (baixo){}
+				else{}
+			}else{
+			
+			}	
+		} else if (varx>ob_per.x){
+			if (vary==ob_per.y){
+				
+			}else if (vary>ob_per.y){
+			
+			}else{
+			
+			}	
+		}else{
+			if (vary==ob_per.y){
+				
+			}else if (vary>ob_per.y){
+			
+			}else{
 			
 			}
-		
 		}
 	}
-	else{
-		if place_empty(varx,vary+dir[i-2],ob_wall){
-		show_debug_message(["lugar limpo","y:",dir[i-2]])
-			array_push(dis, {
-				dist:  point_distance(varx,vary+dir[i-2],ob_per.x,ob_per.y),
-				dx:i,
-				})
+	
+	
+	for (k=0; k<10; k++){
+		for (i = 0; i<4; i++){ 
+			if i<2{
+				if place_empty(varx+dir[i],vary,ob_wall){
+					show_debug_message(["lugar limpo","x:",dir[i]])
+					array_push(dis, {
+					dist:  point_distance(varx+dir[i],vary,ob_per.x,ob_per.y),
+					dx:i,})
+				}
+				else{
+					if block!=noone {
+						block={bx:varx+dir[i],by:vary}
+					}
+				}
+			}
+			else{
+				if place_empty(varx,vary+dir[i-2],ob_wall){
+					show_debug_message(["lugar limpo","y:",dir[i-2]])
+					array_push(dis, {
+					dist:  point_distance(varx,vary+dir[i-2],ob_per.x,ob_per.y),
+					dx:i,
+					})
+				}
+			}
 		}
-	}
-}
 	menor = dis[0];
 	for (var j = 0; j < array_length(dis); j++) {
 		if (dis[j].dist < menor.dist) {
